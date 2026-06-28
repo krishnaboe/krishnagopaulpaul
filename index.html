@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Krishna Gopaul Paul — Broadcast Engineering Leader</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #0D1B2A;
+    --ink:     #1A2A3A;
+    --steel:   #2E4057;
+    --signal:  #C8102E;   /* broadcast red — the signature accent */
+    --warm:    #F5F1EB;
+    --paper:   #FAFAF8;
+    --mid:     #6B7C8D;
+    --light:   #CBD5DF;
+    --white:   #FFFFFF;
+
+    --ff-display: 'Playfair Display', Georgia, serif;
+    --ff-body:    'Inter', system-ui, sans-serif;
+    --ff-mono:    'JetBrains Mono', monospace;
+
+    --radius: 4px;
+    --transition: 0.25s ease;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--ff-body);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--warm); }
+  ::-webkit-scrollbar-thumb { background: var(--signal); border-radius: 3px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13, 27, 42, 0.97);
+    backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    border-bottom: 1px solid rgba(200,16,46,0.3);
+  }
+  .nav-brand {
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    color: var(--light);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .nav-brand span { color: var(--signal); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--light);
+    text-decoration: none; transition: color var(--transition);
+  }
+  .nav-links a:hover { color: var(--signal); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* animated broadcast signal lines */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(200,16,46,0.03) 3px,
+      rgba(200,16,46,0.03) 4px
+    );
+    pointer-events: none;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 56px 80px 80px;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--ff-mono);
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--signal);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 32px; height: 1px;
+    background: var(--signal);
+  }
+
+  .hero-name {
+    font-family: var(--ff-display);
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.08;
+    margin-bottom: 8px;
+  }
+  .hero-name em {
+    font-style: normal;
+    color: var(--signal);
+  }
+
+  .hero-title {
+    font-family: var(--ff-body);
+    font-size: 15px; font-weight: 300;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: 32px;
+  }
+
+  .hero-bio {
+    font-size: 15px; line-height: 1.75;
+    color: rgba(203, 213, 223, 0.85);
+    max-width: 480px;
+    margin-bottom: 48px;
+  }
+
+  .hero-stats {
+    display: flex; gap: 40px; margin-bottom: 48px;
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: var(--ff-display);
+    font-size: 38px; font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--signal); font-size: 22px; }
+  .stat-label {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--mid);
+    margin-top: 4px;
+  }
+
+  .hero-cta { display: flex; gap: 16px; }
+  .btn-primary {
+    display: inline-block;
+    padding: 14px 32px;
+    background: var(--signal);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    border-radius: var(--radius);
+    transition: all var(--transition);
+  }
+  .btn-primary:hover { background: #a80d25; transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-block;
+    padding: 14px 32px;
+    border: 1px solid rgba(203,213,223,0.3);
+    color: var(--light);
+    text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    border-radius: var(--radius);
+    transition: all var(--transition);
+  }
+  .btn-outline:hover { border-color: var(--signal); color: var(--signal); }
+
+  .hero-right {
+    display: flex; align-items: center; justify-content: center;
+    padding: 80px 80px 80px 40px;
+    position: relative;
+  }
+
+  /* The signature element: a broadcast monitor frame around the photo */
+  .monitor-frame {
+    position: relative;
+    width: 340px;
+  }
+  .monitor-screen {
+    background: var(--steel);
+    border: 3px solid rgba(200,16,46,0.5);
+    border-radius: 6px;
+    padding: 6px;
+    box-shadow:
+      0 0 0 1px rgba(200,16,46,0.15),
+      0 0 40px rgba(200,16,46,0.12),
+      0 40px 80px rgba(0,0,0,0.6);
+    position: relative;
+    overflow: hidden;
+  }
+  .monitor-screen::before {
+    content: '● REC';
+    position: absolute; top: 14px; right: 16px; z-index: 2;
+    font-family: var(--ff-mono);
+    font-size: 10px; font-weight: 600;
+    color: var(--signal);
+    letter-spacing: 0.1em;
+    animation: blink 1.4s step-start infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .monitor-screen::after {
+    content: 'LIVE';
+    position: absolute; top: 12px; left: 14px; z-index: 2;
+    font-family: var(--ff-mono);
+    font-size: 9px; font-weight: 600;
+    background: var(--signal);
+    color: white;
+    padding: 2px 7px;
+    letter-spacing: 0.12em;
+  }
+
+  .monitor-photo {
+    width: 100%; aspect-ratio: 3/4;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(15%);
+  }
+
+  /* placeholder if no photo */
+  .photo-placeholder {
+    width: 100%; aspect-ratio: 3/4;
+    background: linear-gradient(160deg, #1e3448, #0d1b2a);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 12px;
+  }
+  .photo-placeholder svg { opacity: 0.4; }
+  .photo-placeholder p {
+    font-family: var(--ff-mono); font-size: 10px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  .monitor-info-bar {
+    background: var(--ink);
+    padding: 10px 14px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 2px solid var(--signal);
+  }
+  .monitor-info-bar span {
+    font-family: var(--ff-mono); font-size: 10px;
+    color: var(--mid); letter-spacing: 0.08em;
+  }
+  .monitor-info-bar strong {
+    font-family: var(--ff-mono); font-size: 10px;
+    color: var(--light); letter-spacing: 0.08em;
+  }
+
+  .monitor-stand {
+    width: 60px; height: 18px;
+    background: var(--steel);
+    margin: 0 auto;
+    clip-path: polygon(15% 0, 85% 0, 100% 100%, 0% 100%);
+  }
+  .monitor-base {
+    width: 120px; height: 8px;
+    background: var(--steel);
+    margin: 0 auto;
+    border-radius: 4px;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 0; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+
+  .section-header { margin-bottom: 64px; }
+  .section-eyebrow {
+    font-family: var(--ff-mono);
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--signal);
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 12px;
+  }
+  .section-eyebrow::after {
+    content: ''; flex: 1;
+    height: 1px; background: var(--light);
+    max-width: 80px;
+  }
+  .section-title {
+    font-family: var(--ff-display);
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 700; color: var(--navy);
+    line-height: 1.15;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--warm); }
+
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before {
+    content: ''; position: absolute;
+    left: 0; top: 8px; bottom: 0;
+    width: 2px; background: var(--light);
+  }
+
+  .timeline-item {
+    position: relative; margin-bottom: 56px;
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp 0.5s ease forwards;
+  }
+  .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+  .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+  .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes fadeUp { to { opacity: 1; transform: none; } }
+
+  .timeline-dot {
+    position: absolute; left: -39px; top: 6px;
+    width: 14px; height: 14px;
+    background: var(--signal);
+    border: 3px solid var(--warm);
+    border-radius: 50%;
+  }
+
+  .job-period {
+    font-family: var(--ff-mono);
+    font-size: 11px; color: var(--signal);
+    letter-spacing: 0.1em; margin-bottom: 6px;
+  }
+  .job-title {
+    font-family: var(--ff-display);
+    font-size: 22px; font-weight: 700;
+    color: var(--navy); margin-bottom: 4px;
+  }
+  .job-company {
+    font-size: 14px; font-weight: 600;
+    color: var(--steel); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .job-company a {
+    color: var(--signal); text-decoration: none;
+    font-size: 12px; font-weight: 500;
+  }
+  .job-duties { list-style: none; }
+  .job-duties li {
+    font-size: 14px; color: var(--steel);
+    padding: 5px 0 5px 18px;
+    position: relative; line-height: 1.6;
+  }
+  .job-duties li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--signal); font-weight: 600;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--navy); }
+  #skills .section-title { color: var(--white); }
+  #skills .section-eyebrow::after { background: rgba(203,213,223,0.2); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .skill-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: all var(--transition);
+  }
+  .skill-card:hover {
+    background: rgba(200,16,46,0.08);
+    border-color: rgba(200,16,46,0.3);
+    transform: translateY(-2px);
+  }
+  .skill-icon { font-size: 22px; margin-bottom: 10px; }
+  .skill-name {
+    font-size: 13px; font-weight: 600;
+    color: var(--light); line-height: 1.3;
+  }
+
+  /* ── CERTIFICATIONS ── */
+  #certifications { background: var(--paper); }
+
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .cert-card {
+    background: var(--white);
+    border: 1px solid var(--light);
+    border-radius: 6px;
+    padding: 24px;
+    border-left: 3px solid var(--signal);
+    transition: box-shadow var(--transition);
+  }
+  .cert-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+  .cert-num {
+    font-family: var(--ff-mono);
+    font-size: 11px; color: var(--signal);
+    letter-spacing: 0.12em; margin-bottom: 8px;
+  }
+  .cert-name {
+    font-size: 14px; font-weight: 600;
+    color: var(--navy); line-height: 1.4;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--warm); }
+
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .edu-card {
+    background: var(--white);
+    border: 1px solid var(--light);
+    border-radius: 6px; padding: 32px;
+    position: relative; overflow: hidden;
+  }
+  .edu-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--signal);
+  }
+  .edu-degree {
+    font-family: var(--ff-display);
+    font-size: 20px; font-weight: 700;
+    color: var(--navy); margin-bottom: 6px;
+  }
+  .edu-field {
+    font-size: 13px; color: var(--signal);
+    font-weight: 600; margin-bottom: 12px;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .edu-inst {
+    font-size: 15px; font-weight: 500;
+    color: var(--steel); margin-bottom: 4px;
+  }
+  .edu-year {
+    font-family: var(--ff-mono);
+    font-size: 12px; color: var(--mid);
+  }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--navy); }
+  #testimonials .section-title { color: var(--white); }
+  #testimonials .section-eyebrow::after { background: rgba(203,213,223,0.2); }
+
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .testimonial-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px; padding: 32px;
+    position: relative;
+  }
+  .testimonial-card::before {
+    content: '"';
+    font-family: var(--ff-display);
+    font-size: 72px; line-height: 0.8;
+    color: var(--signal); opacity: 0.4;
+    position: absolute; top: 20px; left: 24px;
+  }
+  .testimonial-text {
+    font-size: 14px; line-height: 1.75;
+    color: rgba(203,213,223,0.85);
+    margin-top: 32px; margin-bottom: 24px;
+  }
+  .testimonial-author {
+    font-size: 13px; font-weight: 600;
+    color: var(--light);
+  }
+  .testimonial-role {
+    font-size: 12px; color: var(--mid);
+    margin-top: 2px;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--paper); }
+
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+    align-items: start;
+  }
+  .contact-intro {
+    font-size: 16px; line-height: 1.75; color: var(--steel);
+    margin-bottom: 40px;
+  }
+  .contact-items { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item { display: flex; align-items: flex-start; gap: 16px; }
+  .contact-icon {
+    width: 40px; height: 40px;
+    background: var(--warm);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .contact-label {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--mid); margin-bottom: 3px;
+  }
+  .contact-value {
+    font-size: 14px; color: var(--navy); font-weight: 500;
+  }
+  .contact-value a { color: var(--navy); text-decoration: none; }
+  .contact-value a:hover { color: var(--signal); }
+
+  .social-links-title {
+    font-family: var(--ff-mono);
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--signal); margin-bottom: 20px;
+  }
+  .social-links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .social-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px;
+    background: var(--warm);
+    border: 1px solid var(--light);
+    border-radius: var(--radius);
+    font-size: 12px; font-weight: 600;
+    color: var(--navy); text-decoration: none;
+    transition: all var(--transition);
+    letter-spacing: 0.05em;
+  }
+  .social-link:hover {
+    background: var(--signal);
+    border-color: var(--signal);
+    color: var(--white);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    text-align: center;
+    padding: 32px 48px;
+    border-top: 1px solid rgba(200,16,46,0.2);
+  }
+  footer p {
+    font-family: var(--ff-mono);
+    font-size: 11px; color: var(--mid);
+    letter-spacing: 0.1em;
+  }
+  footer span { color: var(--signal); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 60px 32px; }
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .container { padding: 0 24px; }
+    section { padding: 64px 0; }
+    .edu-grid, .testimonials-grid, .contact-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand"><span>KGP</span> · Portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Broadcast Engineering Leader</div>
+    <h1 class="hero-name">Krishna<br><em>Gopaul</em><br>Paul</h1>
+    <p class="hero-title">Assistant General Manager · Broadcast Operation & Engineering</p>
+    <p class="hero-bio">
+      Business strategic professional with over 20 years of progressive responsibility in the Broadcast industry, Information Technology, and Video & Audio Technology. Trusted by partners, peers, and senior leaders for driving results and turning transformation into reality.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">20<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">TV Channels</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">7</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Get In Touch</a>
+      <a href="#experience" class="btn-outline">View Career</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="monitor-frame">
+      <div class="monitor-screen">
+        <img src="https://i.ibb.co/6cnnd9BM/Untitled.png" class="monitor-photo" alt="Krishna Gopaul Paul" />
+      </div>
+      <div class="monitor-info-bar">
+        <span>CAM–01</span>
+        <strong>ekhon.tv</strong>
+        <span>Dhaka, BD</span>
+      </div>
+      <div class="monitor-stand"></div>
+      <div class="monitor-base"></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Career History</div>
+      <h2 class="section-title">Work Experience</h2>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="job-period">Aug 2021 — Present</div>
+        <div class="job-title">Assistant General Manager</div>
+        <div class="job-company">
+          Spice Television Ltd · ekhon.tv
+          <a href="http://ekhon.tv" target="_blank" rel="noopener">↗ ekhon.tv</a>
+        </div>
+        <ul class="job-duties">
+          <li>Planning and implementation of broadcast equipment, IT equipment and infrastructure</li>
+          <li>Assist the SI for infrastructure planning, design, installation and technical support</li>
+          <li>Installation, configuration, and troubleshooting of broadcast equipment and systems</li>
+          <li>Maintenance of Newsroom System ENPS, Video playout EVS, Graphics VIZRT, Automation Aveco, and Audio/Video equipment</li>
+          <li>Monitor network availability and perform necessary maintenance across all systems</li>
+          <li>Maintain entire IT infrastructure: servers, VMs, workstations, switches, wireless, routers, firewalls, NAS, and LAN</li>
+          <li>Manage IT assets, software licensing, and user-level support</li>
+          <li>Live telecast planning, equipment installation, and operation</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="job-period">Dec 2010 — Jul 2021</div>
+        <div class="job-title">Assistant General Manager</div>
+        <div class="job-company">
+          Somoy Media Ltd.
+          <a href="http://somoynews.tv" target="_blank" rel="noopener">↗ somoynews.tv</a>
+        </div>
+        <ul class="job-duties">
+          <li>Assisted Station Head in planning and preparing operational and engineering tasks</li>
+          <li>Test and troubleshoot equipment on site; negotiate with vendors for emergency support</li>
+          <li>Maintain system software and servers: ENPS, VIZRT, Automation, EVS, and Quantel</li>
+          <li>Track Automation system logs, application database, and servers</li>
+          <li>Develop and maintain troubleshooting log sheets for all devices</li>
+          <li>Perform data migration for server and workstation updates or replacements</li>
+          <li>Train end-users on correct operation of system software for optimal performance</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="job-period">Oct 2008 — Nov 2010</div>
+        <div class="job-title">Senior Engineer</div>
+        <div class="job-company">
+          Desh Television Ltd
+          <a href="http://desh.tv" target="_blank" rel="noopener">↗ desh.tv</a>
+        </div>
+        <ul class="job-duties">
+          <li>End-user support for Newsroom System ENPS</li>
+          <li>Live telecast technical support with equipment installation</li>
+          <li>Windows Server 2003 configured with user-level permission for file sharing and FTP</li>
+          <li>Maintained and configured Windows 7 and Mac-based machines</li>
+          <li>Configured and supported post-production editing system FCP</li>
+          <li>Configured and installed playout systems for PCR, MCR, and Ingest</li>
+          <li>Installed various audio and video cables and supported operators</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow" style="color:var(--signal)">Core Competencies</div>
+      <h2 class="section-title">Skills &amp; Expertise</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card"><div class="skill-icon">🖥️</div><div class="skill-name">System Administration</div></div>
+      <div class="skill-card"><div class="skill-icon">📡</div><div class="skill-name">Broadcast Engineering</div></div>
+      <div class="skill-card"><div class="skill-icon">🎬</div><div class="skill-name">Video Playout (EVS & Quantel)</div></div>
+      <div class="skill-card"><div class="skill-icon">📰</div><div class="skill-name">Newsroom System (ENPS)</div></div>
+      <div class="skill-card"><div class="skill-icon">🎨</div><div class="skill-name">Online Graphics (VIZRT)</div></div>
+      <div class="skill-card"><div class="skill-icon">⚙️</div><div class="skill-name">Automation System (Aveco)</div></div>
+      <div class="skill-card"><div class="skill-icon">🔊</div><div class="skill-name">Audio & Video Equipment</div></div>
+      <div class="skill-card"><div class="skill-icon">🌐</div><div class="skill-name">Network Infrastructure</div></div>
+      <div class="skill-card"><div class="skill-icon">📋</div><div class="skill-name">Project Management</div></div>
+      <div class="skill-card"><div class="skill-icon">🤝</div><div class="skill-name">Vendor Relation Management</div></div>
+      <div class="skill-card"><div class="skill-icon">🎓</div><div class="skill-name">Training & Mentoring</div></div>
+      <div class="skill-card"><div class="skill-icon">🔍</div><div class="skill-name">Technology & Product Research</div></div>
+      <div class="skill-card"><div class="skill-icon">🏗️</div><div class="skill-name">Workflow Planning</div></div>
+      <div class="skill-card"><div class="skill-icon">💡</div><div class="skill-name">Critical Thinking</div></div>
+      <div class="skill-card"><div class="skill-icon">☁️</div><div class="skill-name">Virtual Machines & Servers</div></div>
+      <div class="skill-card"><div class="skill-icon">🍎</div><div class="skill-name">Windows & Mac Support</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Credentials</div>
+      <h2 class="section-title">Certifications</h2>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-num">01</div>
+        <div class="cert-name">Google Certified IT Professional</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-num">02</div>
+        <div class="cert-name">Fundamentals of Digital Marketing</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-num">03</div>
+        <div class="cert-name">Apple Certified Support Professional — macOS 11 Installation & Configuration</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-num">04</div>
+        <div class="cert-name">English for Career Development</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-num">05</div>
+        <div class="cert-name">Computer Networking for Broadcast Engineers</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-num">06</div>
+        <div class="cert-name">Viz Artist Transition Logic Design</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-num">07</div>
+        <div class="cert-name">Viz Multiplay Preset Design</div>
+      </div>
+      <div class="cert-card" style="border-left-color: #2E4057; display: flex; align-items: center; gap: 12px;">
+        <div>
+          <div class="cert-num" style="color: var(--mid)">Verify</div>
+          <div class="cert-name"><a href="https://www.credly.com/badges/5f4e1d52-b972-43c4-8f2a-81641aa0ce13/public_url" target="_blank" rel="noopener" style="color: var(--signal); text-decoration: none;">View Credly Badge ↗</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Academic Background</div>
+      <h2 class="section-title">Education</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-degree">M.Sc. in Information Technology</div>
+        <div class="edu-field">Postgraduate Degree</div>
+        <div class="edu-inst">University of Dhaka</div>
+        <div class="edu-year">2007</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">B.Sc. in Computer Science</div>
+        <div class="edu-field">Undergraduate Degree</div>
+        <div class="edu-inst">National University, Bangladesh</div>
+        <div class="edu-year">1998 — 2002</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow" style="color:var(--signal)">What People Say</div>
+      <h2 class="section-title">Recommendations</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <p class="testimonial-text">Krishna knows his job very well! He is professional and sincere at work. I had a nice time working with him.</p>
+        <div class="testimonial-author">Rajesh Kumar Singh</div>
+        <div class="testimonial-role">Entrepreneur, Reality Konnect</div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text">Mr. Krishna is a great talented BO&E IT Manager. He is very passionate and devoted to his work and responsibility. With his vast knowledge, great skill, and extensive experience in the Broadcast IT field, he can manage large-scale Broadcast & IT systems.</p>
+        <div class="testimonial-author">Khasruzzaman</div>
+        <div class="testimonial-role">Customer Advocacy Support Engineer, Vizrt</div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text">Krishna Paul was of great assistance during the installation of Quantel's integrated News production system Enterprise sQ at Somoy Television. He quickly came to understand the requirements needed to complete the commissioning and subsequent maintenance.</p>
+        <div class="testimonial-author">Ron Cuthbert</div>
+        <div class="testimonial-role">Support Engineer, Quantel</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Get In Touch</div>
+      <h2 class="section-title">Contact</h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-intro">I am open to new opportunities, collaborations, and professional conversations in the broadcast and IT engineering space. Feel free to reach out through any channel below.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value"><a href="mailto:krishna.boe@gmail.com">krishna.boe@gmail.com</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-label">Phone / WhatsApp</div>
+              <div class="contact-value"><a href="tel:+8801814860500">(+880) 1814860500</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Location</div>
+              <div class="contact-value">Dhanmondi, Dhaka, Bangladesh</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="social-links-title">Find Me Online</div>
+        <div class="social-links">
+          <a class="social-link" href="https://www.linkedin.com/in/krishnagopaulpaul" target="_blank" rel="noopener">💼 LinkedIn</a>
+          <a class="social-link" href="https://www.facebook.com/krishnagopaulpaul/" target="_blank" rel="noopener">📘 Facebook</a>
+          <a class="social-link" href="https://www.youtube.com/channel/UCFVASF1HHLERMCBVK" target="_blank" rel="noopener">▶️ YouTube</a>
+          <a class="social-link" href="https://x.com/krishnagopaul" target="_blank" rel="noopener">✖️ X (Twitter)</a>
+          <a class="social-link" href="https://www.pinterest.com/krishnagopaulpaul" target="_blank" rel="noopener">📌 Pinterest</a>
+          <a class="social-link" href="https://www.credly.com/badges/5f4e1d52-b972-43c4-8f2a-81641aa0ce13/public_url" target="_blank" rel="noopener">🏅 Credly</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Krishna Gopaul Paul</span> · Broadcast Operation & Engineering · Dhaka, Bangladesh</p>
+</footer>
+
+</body>
+</html>
